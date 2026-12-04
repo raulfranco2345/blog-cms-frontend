@@ -1,0 +1,39 @@
+.shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+.shell-nav {
+  background: var(--selva); color: #D6E3DC;
+  padding: 22px 14px; display: flex; flex-direction: column; gap: 22px;
+  position: sticky; top: 0; height: 100vh;
+}
+.shell-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; color: #fff; font-family: var(--font-serif); font-size: 20px; font-weight: 500; }
+.shell-brand-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--cempasuchil); display: grid; place-items: center; }
+.shell-brand-mark span { width: 10px; height: 10px; border-radius: 50%; background: var(--bugambilia); box-shadow: 0 0 0 3px var(--cempasuchil), 0 0 0 5px var(--bugambilia); }
+
+.shell-nav nav { display: flex; flex-direction: column; gap: 2px; }
+.shell-nav-item {
+  position: relative; text-align: left; background: none; border: none; border-radius: var(--radius-sm);
+  padding: 10px 12px 10px 14px; cursor: pointer; color: #D6E3DC;
+  display: flex; flex-direction: column; gap: 2px; font-family: var(--font-sans);
+}
+.shell-nav-item strong { font-size: 15px; font-weight: 600; color: #fff; }
+.shell-nav-item span { font-size: 12.5px; color: #9FB7AB; }
+.shell-nav-item:hover { background: rgba(255, 255, 255, 0.06); }
+.shell-nav-item.is-active { background: rgba(255, 255, 255, 0.1); }
+.shell-nav-item.is-active::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--cempasuchil); }
+
+.shell-blog-actual { margin-top: auto; padding: 12px 14px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.06); display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #fff; }
+.shell-blog-actual small { color: #9FB7AB; font-size: 12px; }
+.shell-blog-actual i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+.shell-blog-actual .muted { color: #9FB7AB; }
+
+.shell-main { padding: 32px 36px; min-width: 0; }
+
+@media (max-width: 800px) {
+  .shell { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .shell-nav { position: static; height: auto; gap: 14px; padding: 16px 12px; }
+  .shell-nav nav { flex-direction: row; overflow-x: auto; }
+  .shell-nav-item span { display: none; }
+  .shell-nav-item strong { white-space: nowrap; }
+  .shell-blog-actual { display: none; }
+  .shell-main { padding: 20px 16px; }
+}

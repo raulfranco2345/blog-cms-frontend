@@ -1,0 +1,13 @@
+.blogs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.blog-card { position: relative; overflow: hidden; display: flex; flex-direction: column; padding-top: 26px; }
+.blog-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--card-color, var(--selva)); }
+.blog-card.is-selected { border-color: var(--selva-3); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-sm); }
+.blog-card h3 { font-family: var(--font-serif); font-weight: 500; font-size: 24px; }
+.blog-card p { margin: 0 0 10px; color: var(--text-secondary); font-size: 14.5px; }
+.blog-slug { font-family: var(--font-mono); font-size: 12.5px !important; color: var(--text-muted) !important; }
+.blog-autor { font-size: 13.5px !important; }
+.blog-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+.modal-fondo { position: fixed; inset: 0; background: rgba(18, 53, 43, 0.55); display: grid; place-items: center; z-index: 40; padding: 16px; }
+.modal { width: 100%; max-width: 540px; padding: 26px; box-shadow: var(--shadow-md); }
+.modal h2 { font-family: var(--font-serif); font-weight: 500; font-size: 26px; margin-bottom: 18px; }
+.modal-acciones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
