@@ -1,4 +1,4 @@
-import { apiService } from '@core/service/api.service';
+import { apiService, API_URL } from '@core/service/api.service';
 import type { Blog } from '@blogs/model/blogs.model';
 import { TIPOS_ARTICULO, definicionTipo, type Articulo } from '@articulos/model/articulos.model';
 import { articulosService } from '@articulos/service/articulos.service';
@@ -76,7 +76,7 @@ export const metricasService = {
 
   registrar(visita: Omit<NuevaVisita, 'visitante'>): void {
     // keepalive permite enviar la visita aunque el lector cierre la pestaña
-    void fetch('/api/visitas', {
+   void fetch(`${API_URL}/api/visitas`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...visita, visitante: metricasService.visitanteId() }),

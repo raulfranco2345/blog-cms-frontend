@@ -2,7 +2,8 @@
  * Servicio base para comunicarse con la API de FastAPI.
  * Vite redirige /api a http://localhost:8001 (ver vite.config.ts).
  */
-const BASE_URL = '/api';
+export const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+const BASE_URL = `${API_URL}/api`;
 
 async function request<T>(ruta: string, opciones: RequestInit = {}): Promise<T> {
   const res = await fetch(`${BASE_URL}${ruta}`, {

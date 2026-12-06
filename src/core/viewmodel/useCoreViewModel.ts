@@ -4,7 +4,7 @@ import type { Blog } from '@blogs/model/blogs.model';
 import { coreStorageService } from '@core/service/core-storage.service';
 import { blogsService } from '@blogs/service/blogs.service';
 
-export function useCoreViewModel() {
+if (id === null) return;
   const [activeModule, setActiveModule] = useState<AppModuleId>(() =>
     coreStorageService.resolveInitialModule(),
   );
@@ -16,7 +16,7 @@ export function useCoreViewModel() {
     const id = coreStorageService.loadBlogId();
     if (id === null) return;
     blogsService.listar()
-      .then((blogs) => setBlogSeleccionado(blogs.find((b) => b.id === id) ?? null))
+     .then((blogs) => setBlogSeleccionado(blogs.find((b) => b.id === id) ?? blogs[0] ?? null))
       .catch(() => setBlogSeleccionado(null));
   }, []);
 
