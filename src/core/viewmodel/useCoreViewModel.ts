@@ -4,7 +4,7 @@ import type { Blog } from '@blogs/model/blogs.model';
 import { coreStorageService } from '@core/service/core-storage.service';
 import { blogsService } from '@blogs/service/blogs.service';
 
-if (id === null) return;
+export function useCoreViewModel() {
   const [activeModule, setActiveModule] = useState<AppModuleId>(() =>
     coreStorageService.resolveInitialModule(),
   );
@@ -14,7 +14,7 @@ if (id === null) return;
   // Recupera el último blog seleccionado al abrir la app
   useEffect(() => {
     const id = coreStorageService.loadBlogId();
-    if (id === null) return;
+  
     blogsService.listar()
      .then((blogs) => setBlogSeleccionado(blogs.find((b) => b.id === id) ?? blogs[0] ?? null))
       .catch(() => setBlogSeleccionado(null));
